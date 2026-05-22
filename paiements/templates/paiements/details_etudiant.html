@@ -1,0 +1,34 @@
+{% extends 'paiements/base.html' %}
+{% block content %}
+<h2>{{ etudiant.nom }}</h2>
+<p>Email : {{ etudiant.email }}</p>
+<p>Inscription : {{ etudiant.date_inscription }}</p>
+<h4>Solde</h4>
+<p>Total d : {{ total_du }} </p>
+<p>Total paye : {{ total_paye }} </p>
+<p><strong>Solde : {{ solde }} </strong></p>
+{% if solde > 0 %}
+    <a href="{% url 'generer_rappel' etudiant_id=etudiant.id solde=solde %}" class="btn btn-warning">T�l�charger rappel</a>
+{% endif %}
+<h4>Historique des paiements</h4>
+<table class="table">
+    <thead><tr><th>ID</th><th>Montant</th><th>Date</th><th>Mode</th><th>R�f.</th><th>Re�u</th></tr></thead>
+    <tbody>
+    {% for p in paiements %}
+        <tr>
+            <td>{{ p.id }}</td>
+            <td>{{ p.montant }} </td>
+            <td>{{ p.date_paiement }}</td>
+            <td>{{ p.get_mode_paiement_display }}</td>
+            <td>{{ p.reference|default:"-" }}</td>
+            <td>
+                <a href="{% url 'generer_recu' p.id %}" class="btn btn-sm btn-success">Recu</a>
+                <a href="{% url 'modifier_paiement' p.id %}" class="btn btn-sm btn-warning">Modifier</a>
+                <a href="{% url 'supprimer_paiement' p.id %}" class="btn btn-sm btn-danger">Supprimer</a>
+            </td>
+        </tr>
+    {% endfor %}
+    </tbody>
+</table>
+<a href="{% url 'liste_etudiants' %}" class="btn btn-secondary">Retour</a>
+{% endblock %}

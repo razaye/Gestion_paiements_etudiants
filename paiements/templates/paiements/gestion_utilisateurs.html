@@ -1,0 +1,33 @@
+{% extends 'paiements/base.html' %}
+{% load custom_filters %}
+{% block content %}
+<h2>Gestion des utilisateurs</h2>
+<table class="table table-striped">
+    <thead>
+        <tr><th>Utilisateur</th><th>Email</th><th>Role actuel</th><th>Changer role</th></tr>
+    </thead>
+    <tbody>
+    {% for u in utilisateurs %}
+        <tr>
+            <td>{{ u.username }}</td>
+            <td>{{ u.email }}</td>
+            <td>
+                {% with profils|get_item:u.id as profil %}
+                    {% if profil %}{{ profil.role }}{% else %}Non defini{% endif %}
+                {% endwith %}
+            </td>
+            <td>
+                <form method="post" action="{% url 'changer_role' u.id %}">
+                    {% csrf_token %}
+                    <select name="role" class="form-select form-select-sm d-inline w-auto">
+                        <option value="admin">Administrateur</option>
+                        <option value="comptable">Comptable</option>
+                    </select>
+                    <button type="submit" class="btn btn-sm btn-primary">Appliquer</button>
+                </form>
+            </td>
+        </tr>
+    {% endfor %}
+    </tbody>
+</table>
+{% endblock %}

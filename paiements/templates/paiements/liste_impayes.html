@@ -1,0 +1,23 @@
+{% extends 'paiements/base.html' %}
+{% block content %}
+<h2>Impayes</h2>
+{% if impayes %}
+<table class="table">
+    <thead><tr><th>Nom</th><th>Email</th><th>Total d</th><th>Paye</th><th>Solde</th><th>Rappel</th></tr></thead>
+    <tbody>
+    {% for etudiant, solde, total_du, total_paye in impayes %}
+        <tr>
+            <td>{{ etudiant.nom }}</td>
+            <td>{{ etudiant.email }}</td>
+            <td>{{ total_du }} </td>
+            <td>{{ total_paye }} </td>
+            <td><strong>{{ solde }} </strong></td>
+            <td><a href="{% url 'generer_rappel' etudiant_id=etudiant.id solde=solde %}" class="btn btn-sm btn-warning">Rappel</a></td>
+        </tr>
+    {% endfor %}
+    </tbody>
+</table>
+{% else %}
+<p>Aucun impaye.</p>
+{% endif %}
+{% endblock %}

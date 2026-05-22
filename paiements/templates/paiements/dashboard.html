@@ -1,0 +1,81 @@
+{% extends 'paiements/base.html' %}
+{% block content %}
+<h2 class="mb-4">Dashboard</h2>
+
+<div class="row mb-4">
+    <div class="col-md-3">
+        <div class="card text-white bg-primary shadow">
+            <div class="card-body text-center">
+                <h5>Etudiants</h5>
+                <h2>{{ total_etudiants }}</h2>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="card text-white bg-success shadow">
+            <div class="card-body text-center">
+                <h5>Paiements</h5>
+                <h2>{{ total_paiements }}</h2>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="card text-white bg-info shadow">
+            <div class="card-body text-center">
+                <h5>Total encaisse</h5>
+                <h2>{{ total_encaisse }} FRCFA</h2>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="card text-white bg-danger shadow">
+            <div class="card-body text-center">
+                <h5>Impayes</h5>
+                <h2>{{ impayes_count }} ({{ total_impaye }} FRCFA)</h2>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row">
+    <div class="col-md-6">
+        <div class="card shadow mb-4">
+            <div class="card-body">
+                <h5 class="card-title">Paiements par mode</h5>
+                <canvas id="chartModes"></canvas>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-6">
+        <div class="card shadow mb-4">
+            <div class="card-body">
+                <h5 class="card-title">Montants encaisses par mois</h5>
+                <canvas id="chartMois"></canvas>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script>
+    new Chart(document.getElementById('chartModes'), {
+        type: 'pie',
+        data: {
+            labels: {{ modes_labels|safe }},
+            datasets: [{ data: {{ modes_data|safe }}, backgroundColor: ['#0d6efd','#198754','#ffc107'] }]
+        }
+    });
+
+    new Chart(document.getElementById('chartMois'), {
+        type: 'bar',
+        data: {
+            labels: {{ mois_labels|safe }},
+            datasets: [{
+                label: 'Montant (FRCFA)',
+                data: {{ mois_data|safe }},
+                backgroundColor: '#0d6efd'
+            }]
+        }
+    });
+</script>
+{% endblock %}

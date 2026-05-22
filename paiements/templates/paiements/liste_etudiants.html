@@ -1,0 +1,44 @@
+{% extends 'paiements/base.html' %}
+{% block content %}
+<h2>Liste des etudiants</h2>
+
+<a href="{% url 'export_etudiants' %}" class="btn btn-success mb-3">Exporter etudiants Excel</a>
+<a href="{% url 'export_paiements' %}" class="btn btn-success mb-3">Exporter paiements Excel</a>
+
+<form method="get" class="mb-3">
+    <div class="input-group">
+        <input type="text" name="q" class="form-control" placeholder="Rechercher par nom ou email..." value="{{ recherche }}">
+        <button type="submit" class="btn btn-primary">Rechercher</button>
+        {% if recherche %}
+        <a href="{% url 'liste_etudiants' %}" class="btn btn-secondary">Effacer</a>
+        {% endif %}
+    </div>
+</form>
+
+{% if recherche %}
+<p class="text-muted">Resultats pour : <strong>{{ recherche }}</strong> ({{ etudiants.count }} trouve(s))</p>
+{% endif %}
+
+<table class="table table-striped">
+    <thead>
+        <tr><th>ID</th><th>Nom</th><th>Email</th><th>Inscription</th><th>Actions</th></tr>
+    </thead>
+    <tbody>
+    {% for e in etudiants %}
+        <tr>
+            <td>{{ e.id }}</td>
+            <td>{{ e.nom }}</td>
+            <td>{{ e.email }}</td>
+            <td>{{ e.date_inscription }}</td>
+            <td>
+                <a href="{% url 'details_etudiant' e.pk %}" class="btn btn-sm btn-info">Details</a>
+                <a href="{% url 'modifier_etudiant' e.pk %}" class="btn btn-sm btn-warning">Modifier</a>
+                <a href="{% url 'supprimer_etudiant' e.pk %}" class="btn btn-sm btn-danger">Supprimer</a>
+            </td>
+        </tr>
+    {% empty %}
+        <tr><td colspan="5" class="text-center">Aucun etudiant trouve.</td></tr>
+    {% endfor %}
+    </tbody>
+</table>
+{% endblock %}
